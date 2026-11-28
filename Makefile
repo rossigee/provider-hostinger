@@ -5,7 +5,7 @@ PROJECT_REPO := github.com/rossigee/$(PROJECT_NAME)
 # Build configuration
 REGISTRY_ORGS = ghcr.io/rossigee
 XPKG_REG_ORGS ?= ghcr.io/rossigee
-CROSSPLANE_VERSION = 2.0.2
+CROSSPLANE_VERSION = 2.5.0
 GO_REQUIRED_VERSION ?= 1.27.4
 GOLANGCILINT_VERSION ?= 2.15.0
 
