@@ -38,10 +38,11 @@ import (
 )
 
 const (
-	errNotInstance  = "managed resource is not a Instance custom resource"
-	errTrackPCUsage = "cannot track ProviderConfig usage"
-	errGetPC        = "cannot get ProviderConfig"
-	errNewClient    = "cannot create new Hostinger client"
+	errNotInstance      = "managed resource is not a Instance custom resource"
+	errTrackPCUsage     = "cannot track ProviderConfig usage"
+	errGetPC            = "cannot get ProviderConfig"
+	errNewClient        = "cannot create new Hostinger client"
+	errNoProviderConfig = "no providerConfig specified"
 )
 
 // Setup adds a controller that reconciles Instance managed resources.
@@ -95,7 +96,11 @@ func (c *connector) Connect(ctx context.Context, mg resource.Managed) (managed.E
 
 	// Get the ProviderConfig referenced by this Instance
 	pc := &providerv1beta1.ProviderConfig{}
-	if err := c.kube.Get(ctx, client.ObjectKey{Namespace: cr.GetNamespace(), Name: cr.Spec.ProviderConfigReference.Name}, pc); err != nil {
+	pcRef := cr.Spec.ProviderConfigReference
+	if pcRef == nil {
+		return nil, errors.New(errNoProviderConfig)
+	}
+	if err := c.kube.Get(ctx, client.ObjectKey{Namespace: cr.GetNamespace(), Name: pcRef.Name}, pc); err != nil {
 		return nil, errors.Wrap(err, errGetPC)
 	}
 

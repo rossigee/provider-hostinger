@@ -23,6 +23,8 @@ import (
 
 	"github.com/rossigee/provider-hostinger/apis/instance/v1beta1"
 	instanceclient "github.com/rossigee/provider-hostinger/internal/clients/instance"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 // MockHostingerClient is a mock implementation of the Hostinger client
@@ -89,22 +91,16 @@ func (m *MockInstanceClient) UpToDate(instance *instanceclient.Instance, params 
 	return true
 }
 
-func TestConnectorConnect_Success(t *testing.T) {
-	// Note: The current Connect implementation doesn't support mocking well
-	// because it tries to create actual clients. This test demonstrates the structure,
-	// but testing Connect requires either:
-	// 1. Refactoring the code to use dependency injection
-	// 2. Using a different mocking approach (e.g., interface-based)
-	// 3. Testing against a real or containerized Hostinger API mock
-
-	// This is a limitation we should address in future refactoring
-	t.Skip("Connect test requires refactoring code for better testability")
-}
-
 func TestConnectorConnect_MissingProviderConfig(t *testing.T) {
-	// This would fail when trying to fetch the ProviderConfig
-	// The actual error would be caught by the controller framework
-	t.Skip("ProviderConfig lookup test requires actual K8s client behavior")
+	c := &connector{kube: fake.NewClientBuilder().Build()}
+	cr := &v1beta1.Instance{ObjectMeta: metav1.ObjectMeta{Name: "web", Namespace: "default"}}
+	_, err := c.Connect(context.Background(), cr)
+	if err == nil {
+		t.Fatal("expected error when ProviderConfigReference is nil")
+	}
+	if err.Error() != errNoProviderConfig {
+		t.Fatalf("got %q, want %q", err.Error(), errNoProviderConfig)
+	}
 }
 
 func TestExternalObserve_NoExternalName(t *testing.T) {

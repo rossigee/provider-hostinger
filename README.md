@@ -11,7 +11,7 @@ A Crossplane provider for managing Hostinger VPS and cloud services.
 
 ## Container Registry
 
-- **Primary**: `ghcr.io/rossigee/provider-hostinger:v0.2.6`
+- **Primary**: `ghcr.io/rossigee/provider-hostinger:v0.2.9`
 
 ## Overview
 
@@ -19,27 +19,25 @@ A Crossplane provider for managing Hostinger VPS and cloud services.
 
 ### Supported Resources
 
-- **ProviderConfig** - Provider credentials management (supports both API v1 key and API v2 OAuth)
-- **Instance** - VPS instance lifecycle management (create, update, delete)
-- **Backup** - Automated and manual backup scheduling
-- **FirewallRule** - Network security with inbound/outbound rules
-- **SSHKey** - SSH key management for remote access
+- **ProviderConfig** - Provider credentials (API v1 key or API v2 OAuth)
+- **Instance** - VPS instance lifecycle (create, update, delete)
+
+CRDs also exist for **Backup**, **FirewallRule**, and **SSHKey**. Those types are registered but do not yet have controllers; declaring them has no effect on Hostinger.
 
 ### Key Features
 
 ✅ **Dual Authentication** - Supports Hostinger API v1 (key-based) and v2 (OAuth)
-✅ **Namespace-Scoped** - All resources are namespaced for multi-tenant isolation
-✅ **Crossplane v2 Compatible** - Modern Crossplane patterns with management policies
-✅ **Full CRUD Operations** - Complete lifecycle management of resources
-✅ **Kubernetes-Native** - Manage cloud infrastructure as Kubernetes resources
-✅ **GitOps Ready** - Works seamlessly with Flux, ArgoCD, and other GitOps tools
+✅ **Namespace-Scoped** - Instance resources are namespaced for multi-tenant isolation
+✅ **Crossplane v2 Compatible** - Namespaced `.m.` APIs and management policies
+✅ **Kubernetes-Native** - Manage Hostinger VPS as Kubernetes resources
+✅ **GitOps Ready** - Works with Flux, ArgoCD, and other GitOps tools
 
 ## Getting Started
 
 ### Prerequisites
 
 - Kubernetes cluster (v1.24+)
-- Crossplane v2.0+ installed
+- Crossplane v2.5+ installed
 - kubectl configured to access your cluster
 
 ### Install the Provider
@@ -51,7 +49,7 @@ kind: Provider
 metadata:
   name: provider-hostinger
 spec:
-  package: ghcr.io/rossigee/provider-hostinger:v0.2.6
+  package: ghcr.io/rossigee/provider-hostinger:v0.2.9
   packagePullPolicy: IfNotPresent
 EOF
 ```
@@ -61,7 +59,7 @@ Wait for the provider to be ready:
 ```bash
 kubectl get providers
 # NAME                  INSTALLED   HEALTHY   PACKAGE                                         AGE
-# provider-hostinger    True        True      ghcr.io/rossigee/provider-hostinger:v0.2.6     1m
+# provider-hostinger    True        True      ghcr.io/rossigee/provider-hostinger:v0.2.9     1m
 ```
 
 ## Configuration
