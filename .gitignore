@@ -4,6 +4,7 @@ bin/
 dist/
 *.xpkg
 /package.yaml
+/provider
 
 # IDE
 .idea/

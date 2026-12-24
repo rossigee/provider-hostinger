@@ -8,7 +8,7 @@
 - [x] Created directory structure (15+ directories)
 - [x] Created `.gitmodules` with rossigee/build submodule
 - [x] Created `Makefile` with build orchestration
-- [x] Created `go.mod` with Crossplane dependencies (Go 1.25)
+- [x] Created `go.mod` with Crossplane dependencies (Go 1.27.5)
 - [x] Created `package/crossplane.yaml` (CRITICAL - enables Docker image embedding)
 - [x] Created `cluster/images/provider-hostinger/Dockerfile` (CRITICAL - ENTRYPOINT pattern)
 - [x] Created `VERSION` file (v0.1.0)
@@ -32,10 +32,9 @@
   - InstanceObservation (status, IP addresses, dates)
   - Kubebuilder markers for v1beta1 namespaced resources
 
-#### ⏳ Remaining (Same Pattern)
-- [ ] `apis/backup/v1beta1/*` - Backup resource (groupversion_info, register, types)
-- [ ] `apis/firewall/v1beta1/*` - Firewall rules resource
-- [ ] `apis/sshkey/v1beta1/*` - SSH key resource
+#### ⏳ Remaining
+- [x] Backup / Firewall / SSHKey CRD types exist under `apis/`
+- [ ] Controllers for Backup, FirewallRule, and SSHKey (Instance is the only implemented managed resource)
 
 ## Critical Files (DO NOT MODIFY INCORRECTLY)
 
